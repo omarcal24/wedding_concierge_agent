@@ -1,0 +1,10 @@
+# FICTIONAL EXAMPLE. Searched when a wedding question matches no topic or event.
+faqs:
+  - category: vestimenta
+    question: ¿Cuál es el código de vestimenta?
+    answer_es: Cóctel de verano. Elige calzado que aguante el césped.
+    answer_en: Summer cocktail. Choose shoes that can cope with grass.
+  - category: alojamiento_novios
+    question: ¿Hay un código de descuento para los hoteles?
+    answer_es: No hay ningún código de descuento acordado con los hoteles.
+    answer_en: No discount code has been agreed with the hotels.

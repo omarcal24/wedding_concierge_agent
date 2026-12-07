@@ -1,0 +1,68 @@
+# FICTIONAL EXAMPLE. Curated guidance only: no airlines, timetables or prices, because those
+# change. Live searches supply them when a provider is configured.
+origin_aliases:
+  paris: París
+  london: Londres
+  saragossa: Zaragoza
+
+no_route:
+  es: |-
+    Aún no tengo una ruta preparada desde {origin}. La idea general es llegar a Girona o a
+    Barcelona y seguir en tren o en coche hasta Figueres.
+
+    Dime tu aeropuerto más cercano si quieres afinar.
+  en: |-
+    I don't have a prepared route from {origin} yet. The general idea is to reach Girona or
+    Barcelona and continue to Figueres by train or car.
+
+    Tell me your nearest airport if you want more detail.
+
+routes:
+  - origin: Valencia
+    title: Tren Valencia → Barcelona → Figueres
+    mode: tren
+    rank: 1
+    summary: Tren hasta Barcelona y enlace en tren hasta Figueres.
+    steps: [Tren Valencia–Barcelona, Tren Barcelona–Figueres]
+    tradeoffs: No hace falta coche para llegar. Consulta horarios con el operador.
+    suitable_for: Quien prefiera no conducir.
+  - origin: Valencia
+    title: Coche Valencia → Figueres
+    mode: coche
+    rank: 2
+    summary: Por la costa mediterránea, dirección Barcelona y después Girona.
+    steps: [Dirección Barcelona, Dirección Girona, Figueres]
+    tradeoffs: Es un viaje largo; conviene repartir la conducción.
+    suitable_for: Grupos que compartan coche.
+  - origin: Zaragoza
+    title: Tren Zaragoza → Barcelona → Figueres
+    mode: tren
+    rank: 1
+    summary: Tren hasta Barcelona y cambio a otro tren hasta Figueres.
+    steps: [Tren Zaragoza–Barcelona, Tren Barcelona–Figueres]
+    tradeoffs: Hay un cambio de tren en Barcelona.
+    suitable_for: Quien prefiera no conducir.
+  - origin: París
+    title: Tren París → Figueres
+    mode: tren
+    rank: 1
+    summary: Tren hacia el sur cruzando la frontera por Perpiñán.
+    steps: [Tren desde París, Perpiñán, Figueres]
+    tradeoffs: Puede haber un cambio de tren según el día.
+    suitable_for: Quien quiera evitar aeropuertos.
+  - origin: Londres
+    title: Vuelo Londres → Girona + coche de alquiler
+    mode: avión+coche
+    rank: 1
+    summary: Vuelo hasta Girona y coche de alquiler hasta Figueres.
+    steps: [Vuelo a Girona, Coche de alquiler, Figueres]
+    tradeoffs: Reserva el coche con antelación.
+    suitable_for: Quien quiera moverse por la zona.
+  - origin: Londres
+    title: Vuelo Londres → Barcelona + tren
+    mode: avión
+    rank: 2
+    summary: Vuelo hasta Barcelona y tren hasta Figueres.
+    steps: [Vuelo a Barcelona, Tren a Figueres]
+    tradeoffs: Suma el traslado del aeropuerto a la estación.
+    suitable_for: Quien no vaya a alquilar coche.

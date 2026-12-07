@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.egg-info/
+
+# Your own wedding folder holds private details: it stays out of git.
+weddings/*
+!weddings/example/

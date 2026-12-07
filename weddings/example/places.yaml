@@ -1,0 +1,98 @@
+# FICTIONAL EXAMPLE. The towns and monuments are real; every restaurant is invented. No
+# opening hours or prices are given. The first destination is the base town.
+destinations:
+  - slug: figueres
+    name: Figueres
+    distance_note: Base — es el pueblo de referencia
+    summary_es: Ciudad tranquila del Alt Empordà, conocida por ser la cuna de Dalí.
+    summary_en: A calm town in the Alt Empordà, known as Dalí's birthplace.
+    car_note_es: El centro se recorre a pie.
+    car_note_en: The centre is walkable.
+    highlights_es: |-
+      • Teatro-Museo Dalí.
+      • Castillo de Sant Ferran.
+      • Paseo por la Rambla.
+    highlights_en: |-
+      • Dalí Theatre-Museum.
+      • Sant Ferran Castle.
+      • A stroll along the Rambla.
+    gastronomy_es: |-
+      • Pan con tomate.
+      • Anchoas.
+      • Crema catalana.
+    gastronomy_en: |-
+      • Bread with tomato.
+      • Anchovies.
+      • Crema catalana.
+    restaurants_es: "• La Cuchara Imaginaria (restaurante ficticio)."
+    restaurants_en: "• La Cuchara Imaginaria (fictional restaurant)."
+    duration_note_es: Medio día
+    duration_note_en: Half a day
+  - slug: girona
+    name: Girona
+    distance_note: Excursión desde Figueres, en tren o en coche
+    summary_es: Casco antiguo junto al río Onyar, con murallas que se pueden recorrer.
+    summary_en: An old town by the river Onyar, with walls you can walk along.
+    car_note_es: Se llega bien en tren.
+    car_note_en: Easy to reach by train.
+    highlights_es: |-
+      • Catedral.
+      • Barrio judío (el Call).
+      • Paseo por las murallas.
+    highlights_en: |-
+      • Cathedral.
+      • The Jewish quarter (El Call).
+      • A walk along the walls.
+    gastronomy_es: |-
+      • Xuixo, un dulce relleno de crema.
+      • Botifarra.
+    gastronomy_en: |-
+      • Xuixo, a cream-filled pastry.
+      • Botifarra sausage.
+    restaurants_es: "• El Puente de Papel (restaurante ficticio)."
+    restaurants_en: "• El Puente de Papel (fictional restaurant)."
+    duration_note_es: Un día
+    duration_note_en: A full day
+  - slug: cadaques
+    name: Cadaqués
+    distance_note: Excursión en coche por una carretera con curvas
+    summary_es: Pueblo blanco junto al mar, cerca del cabo de Creus.
+    summary_en: A white village by the sea, close to Cap de Creus.
+    car_note_es: Conviene ir en coche.
+    car_note_en: A car is advisable.
+    highlights_es: |-
+      • Paseo marítimo.
+      • Casa-Museo Dalí en Portlligat.
+      • Parque natural del cabo de Creus.
+    highlights_en: |-
+      • The seafront.
+      • Dalí House-Museum in Portlligat.
+      • Cap de Creus natural park.
+    gastronomy_es: |-
+      • Pescado y arroces.
+    gastronomy_en: |-
+      • Fish and rice dishes.
+    restaurants_es: "• La Barca Dormida (restaurante ficticio)."
+    restaurants_en: "• La Barca Dormida (fictional restaurant)."
+    duration_note_es: Un día
+    duration_note_en: A full day
+
+attractions:
+  - name: Teatro-Museo Dalí
+    category: museo
+    town: Figueres
+    description: Museo diseñado por el propio Dalí.
+    suitable_without_car: true
+    suggested_duration_minutes: 120
+  - name: Castillo de Sant Ferran
+    category: monumento
+    town: Figueres
+    description: Gran fortaleza del siglo XVIII.
+    suitable_without_car: true
+    suggested_duration_minutes: 90
+  - name: Cap de Creus
+    category: naturaleza
+    town: Cadaqués
+    description: Costa rocosa para caminar.
+    suitable_without_car: false
+    suggested_duration_minutes: 180

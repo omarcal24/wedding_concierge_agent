@@ -1,0 +1,68 @@
+# FICTIONAL EXAMPLE. The couple, the assistant, the venue and every business in this folder
+# are invented. The towns are real, so that maps, flights and weather still make sense.
+# See docs/ADAPT.md to replace it with your own wedding.
+
+couple: [Lucía, Mateo]
+
+assistant:
+  name: Lumo
+  emoji: "✨"
+
+dates:
+  pre_wedding: 2028-06-09
+  wedding: 2028-06-10
+
+languages:
+  default: es
+  supported: [es, en]
+
+timezone: Europe/Madrid
+country: Spain
+country_code: ES
+emergency_number: "112"
+
+venue:
+  name: Masía La Cometa Azul
+  address: Camino de Ejemplo s/n (dirección ficticia)
+  town: Vilabertran
+  aliases: [cometa azul, la cometa, masia]
+  map_url: https://example.com/mapa-de-la-masia
+  parking_notes: Hay aparcamiento para invitados junto a la masía.
+  notes: Está a pocos minutos en coche de Figueres.
+
+base_town:
+  name: Figueres
+  short_name: Figueres
+  aliases: [figueres, figueras]
+
+region:
+  name: Empordà
+  aliases: [emporda, ampurdan, costa brava, girona province]
+
+bus:
+  pickup: la Rambla de Figueres
+  other_stops: [Vilafant]
+
+rsvp:
+  opens_on: 2028-02-01
+  opens_label:
+    es: a principios de febrero de 2028
+    en: in early February 2028
+
+travel:
+  search_from: 2028-05-01
+  search_until: 2028-07-31
+  gateway_cities: [Girona, Barcelona]
+  rail_station: Figueres
+  return_cities:
+    [Barcelona, Girona, Valencia, Zaragoza, Madrid, Sevilla, Bilbao, Málaga, Alicante, Palma,
+     Ibiza, Menorca, Las Palmas, Tenerife, Lanzarote, Fuerteventura, Santiago de Compostela,
+     A Coruña, Vigo, Granada, Asturias, Santander, Pamplona, San Sebastián, Murcia, Almería]
+  return_area:
+    es: España
+    en: Spain
+
+key_facts:
+  - La ceremonia y la fiesta se celebran en el mismo sitio, la Masía La Cometa Azul.
+  - Los novios pondrán un autobús desde la Rambla de Figueres a la masía y de vuelta.
+  - La vestimenta es de cóctel de verano, con calzado que aguante el césped.

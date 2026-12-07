@@ -1,0 +1,13 @@
+# Used by `gcloud run deploy --source .`. Without this file gcloud would follow .gitignore
+# and leave your wedding folder out of the build.
+.git
+.gitignore
+.venv/
+.env
+.env.*
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.egg-info/
+tests/
+docs/

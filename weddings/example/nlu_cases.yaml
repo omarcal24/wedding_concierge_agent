@@ -1,0 +1,74 @@
+# FICTIONAL EXAMPLE. How messages must be read. All messages are invented.
+#
+# intent / topic: one value, or a list of every acceptable value.
+# destination, aspect, preference: checked only when given.
+# previous: the question asked just before, for follow-ups.
+# llm_only: needs the language model; the offline rule reader is not expected to pass it.
+#
+# Check them with `python scripts/eval_nlu.py` (add --rules to stay offline).
+
+# ── commands and greetings ──
+- {text: "/boda", intent: boda}
+- {text: "/alojamiento", intent: accommodation}
+- {text: "/recomendaciones", intent: explore}
+- {text: "buenas tardes", intent: greeting}
+- {text: "hey", intent: greeting}
+
+# ── getting here ──
+- {text: "¿Qué vuelo me conviene desde Dublín?", intent: travel}
+- {text: "Cómo llego desde Reus", intent: travel}
+- {text: "¿Cuánto se tarda en coche desde Perpiñán?", intent: travel}
+- {text: "Is there a train from Toulouse?", intent: travel}
+- {text: "Queremos ir a Figueres en avión", intent: travel}
+- {text: "¿Cuál es la manera más barata de llegar desde Reus?", intent: travel, preference: cheapest, llm_only: true}
+- {text: "necesito la forma mas rapida pa plantarme alli desde lleida", intent: travel, preference: fastest, llm_only: true}
+
+# ── lodging ──
+- {text: "¿Me recomendáis un hostal?", intent: accommodation}
+- {text: "Queremos dormir cerca el sábado", intent: accommodation}
+- {text: "Any guesthouse close by?", intent: accommodation}
+- {text: "tenéis sitios para pasar la noche?", intent: accommodation, llm_only: true}
+
+# ── tourism and food ──
+- {text: "¿Qué ver en Girona?", intent: explore, destination: girona, aspect: sights}
+- {text: "restaurantes en Cadaqués", intent: explore, destination: cadaques, aspect: food}
+- {text: "¿Qué comer en el Empordà?", intent: explore, destination: region, aspect: food}
+- {text: "Cadaqués", intent: explore, destination: cadaques}
+- text: "¿y en Girona?"
+  previous: {text: "tapas en Cadaqués", intent: explore, destination: cadaques, aspect: food}
+  intent: explore
+  destination: girona
+  aspect: food
+- text: "¿y para comer?"
+  previous: {text: "qué visitar en Girona", intent: explore, destination: girona, aspect: sights}
+  intent: explore
+  destination: girona
+  aspect: food
+- {text: "algo chulo para una mañana libre?", intent: explore, llm_only: true}
+
+# ── the wedding ──
+- {text: "¿A qué hora empieza la ceremonia?", intent: [wedding_info, horario, boda]}
+- {text: "¿Dónde está la masía?", intent: ubicacion}
+- {text: "Pásame los detalles de la boda", intent: faq, topic: wedding_overview}
+- {text: "¿Podemos venir con la niña?", intent: faq, topic: children}
+- {text: "¿Qué ropa me recomendáis?", intent: faq, topic: dress_code}
+- {text: "¿Se puede aparcar allí?", intent: faq, topic: car}
+- {text: "Tengo alergia a las nueces", intent: faq, topic: diet_menu}
+- {text: "¿Admiten perros?", intent: faq, topic: pets}
+- {text: "¿Dónde cojo el autobús?", intent: faq, topic: wedding_bus}
+- {text: "¿Tenéis lista de boda?", intent: faq, topic: gifts}
+- {text: "¿En qué mesa estaré?", intent: faq, topic: seating}
+- {text: "puedo aparecer en bermudas?", intent: faq, topic: dress_code, llm_only: true}
+- {text: "mi peludo se queda en casa o puede venir?", intent: faq, topic: pets, llm_only: true}
+
+# ── around town, attendance, people ──
+- {text: "¿Hay taxis de noche?", intent: other}
+- {text: "Confirmo asistencia", intent: rsvp}
+- {text: "Necesito hablar con alguien", intent: help}
+- {text: "es una emergencia", intent: help}
+
+# ── general knowledge and unknowns (the rules cannot tell these apart) ──
+- {text: "¿Se puede pagar con tarjeta en las panaderías?", intent: general, llm_only: true}
+- {text: "qué enchufes se usan allí", intent: general, llm_only: true}
+- {text: "¿Cuánto ha costado la tarta?", intent: unknown}
+- {text: "¿El hostal Mirlo Blanco tiene piscina?", intent: [unknown, accommodation], llm_only: true}

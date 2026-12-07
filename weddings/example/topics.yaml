@@ -1,0 +1,315 @@
+# FICTIONAL EXAMPLE. Fixed replies. The model never writes these: it may only pick a topic id.
+#
+# `replies` answer the bot commands. `topics` answer frequent questions; the first pattern
+# that matches wins, so keep specific topics above general ones. Patterns are Python regular
+# expressions over lowercase text without accents; {assistant}, {base} and {venue} stand for
+# the names in wedding.yaml. Answers may use placeholders such as {venue_name}.
+
+replies:
+  boda:
+    es: |-
+      💍 La boda de {couple}
+
+      📅 {wedding_date}, a las 17:30
+      📍 {venue_name}, en {venue_town}
+      🅿️ Hay aparcamiento. La ceremonia y la fiesta son en el mismo sitio.
+
+      🚌 Habrá autobús desde {bus_pickup} y de vuelta.
+      👗 Cóctel de verano, con calzado que aguante el césped.
+
+      Usa /ubicacion para ver cómo llegar.
+    en: |-
+      💍 {couple}'s wedding
+
+      📅 {wedding_date} at 17:30
+      📍 {venue_name}, in {venue_town}
+      🅿️ Parking is available. Ceremony and party are at the same place.
+
+      🚌 A bus will run from {bus_pickup} and back.
+      👗 Summer cocktail, with shoes that can cope with grass.
+
+      Use /ubicacion to see how to get there.
+  preboda:
+    es: |-
+      🥂 Vermut de bienvenida
+
+      📅 {prewedding_date}, a las 20:00, en {base_town}.
+      Está invitado todo el mundo. El bar concreto se anunciará en mayo de 2028.
+    en: |-
+      🥂 Welcome drinks
+
+      📅 {prewedding_date} at 20:00, in {base_town}.
+      Everyone is invited. The exact bar will be announced in May 2028.
+  horario:
+    es: |-
+      🕐 Horarios
+
+      {prewedding_date}:
+      • 20:00 — Vermut de bienvenida en {base_town}
+
+      {wedding_date}:
+      • Autobús desde {bus_pickup} — hora por anunciar en mayo de 2028
+      • 17:30 — Ceremonia en {venue_name}
+      • Autobús de vuelta tras la fiesta — hora por anunciar
+    en: |-
+      🕐 Schedule
+
+      {prewedding_date}:
+      • 20:00 — Welcome drinks in {base_town}
+
+      {wedding_date}:
+      • Bus from {bus_pickup} — time to be announced in May 2028
+      • 17:30 — Ceremony at {venue_name}
+      • Return bus after the party — time to be announced
+  ubicacion:
+    es: |-
+      📍 {venue_name}
+      📌 {venue_address}, {venue_town}
+      🅿️ Hay aparcamiento para invitados.
+
+      Está a pocos minutos en coche de {base_town}.
+      🚌 El autobús de la boda sale de {bus_pickup}.
+
+      Usa /transporte para ver cómo llegar desde tu ciudad.
+    en: |-
+      📍 {venue_name}
+      📌 {venue_address}, {venue_town}
+      🅿️ Guest parking is available.
+
+      It is a few minutes by car from {base_town}.
+      🚌 The wedding bus leaves from {bus_pickup}.
+
+      Use /transporte to see how to travel from your city.
+  menu:
+    es: |-
+      🍽️ El menú aún no está cerrado. Habrá opción vegetariana. Indica tus alergias en el
+      formulario de confirmación de asistencia: desde este chat no quedan registradas.
+    en: |-
+      🍽️ The menu isn't final yet. There will be a vegetarian option. Put your allergies on
+      the RSVP form: nothing said in this chat is recorded for the caterer.
+  transporte:
+    es: |-
+      🚗 ¿Desde qué ciudad viajas? Dímelo y te enseño cómo llegar a {base_town}.
+
+      Por ejemplo: «desde Valencia» o "from London".
+    en: |-
+      🚗 Which city are you travelling from? Tell me and I'll show you how to reach {base_town}.
+
+      For example: "from London" or "desde Valencia".
+  otros:
+    es: |-
+      ℹ️ Información general
+
+      👶 Los niños son bienvenidos; inclúyelos en la confirmación.
+      🚕 Para moverte por la zona, un coche da más libertad. Si vas a depender de taxi,
+      resérvalo con tiempo.
+      🚌 El autobús de la boda sale de {bus_pickup} y para también en {bus_stops}.
+    en: |-
+      ℹ️ General information
+
+      👶 Children are welcome; include them in your RSVP.
+      🚕 A car gives you more freedom in the area. If you will rely on taxis, book early.
+      🚌 The wedding bus leaves from {bus_pickup} and also stops at {bus_stops}.
+  rsvp_closed:
+    es: |-
+      ✅ Todavía no se puede confirmar asistencia. El formulario se abrirá {rsvp_opens}.
+
+      Lo que escribas ahora sobre si vienes o no, no se guardará.
+    en: |-
+      ✅ RSVPs aren't open yet. The form opens {rsvp_opens}.
+
+      Anything you write now about attending or not is not recorded.
+  rsvp_open:
+    es: |-
+      ✅ Ya puedes confirmar. Escribe «confirmo asistencia» o «no puedo ir».
+    en: |-
+      ✅ RSVPs are open. Write "I confirm" or "I cannot attend".
+
+topics:
+  - id: diet_menu
+    description: the wedding menu, allergies, intolerances or special diets, asked or stated
+    pattern: >-
+      \balergi|\bintoleran|\bceliac|\bdiabet|\bsin gluten\b|\bvegan|\bvegetarian|\ballerg|\bgluten|\bdietary\b|\bc?oeliac|\bmenu (?:de la boda|del banquete)\b|\b(?:que|cual) (?:\w+ )?(?:el )?menu\b|\bwedding menu\b
+    reply: menu
+  - id: car
+    description: whether guests can drive to the wedding venue, or park there
+    pattern: >-
+      \b(?:puedo|podemos) (?:ir|llegar)\b.*\b(?:en|con) (?:mi |nuestro |el )?coche\b|\baparca|\bparking\b|\bestacionamiento\b|\bcan (?:i|we) (?:drive|go by car|park)\b
+    answer:
+      es: |-
+        🚗 Sí: {venue_name} tiene aparcamiento para invitados. Si prefieres no conducir,
+        hay autobús desde {bus_pickup}.
+      en: |-
+        🚗 Yes: {venue_name} has guest parking. If you'd rather not drive, a bus runs from
+        {bus_pickup}.
+  - id: dress_code
+    description: dress code, clothes or footwear
+    pattern: >-
+      \bvestimenta\b|\bvestir|\bdress ?code\b|\betiqueta\b|\bque me pongo\b|\bcalzado\b|\bzapatos\b|\btacones\b|\bshoes\b|\bheels\b|\bque ropa\b|\bwhat (?:to|should i) wear\b
+    answer:
+      es: "👗 Cóctel de verano. Mejor evita tacones finos: parte de la fiesta es sobre césped."
+      en: "👗 Summer cocktail. Avoid thin heels: part of the party is on grass."
+  - id: weather
+    description: weather, temperature or heat in the wedding area on the wedding dates
+    pattern: >-
+      \btemperatura|\bclima\b|\bque tiempo (?:hace|hara)\b|\b(?:hace|hara) (?:calor|frio)\b|\bllover\b|\bllueve\b|\bweather\b|\btemperature\b|\bhow hot\b
+    answer:
+      es: |-
+        ☀️ En junio en el {region} suele hacer buen tiempo, a veces con viento. Es una
+        orientación, no una previsión.
+      en: |-
+        ☀️ June in the {region} is usually pleasant, sometimes windy. This is general
+        guidance, not a forecast.
+  - id: children
+    description: whether children can come to the wedding
+    pattern: >-
+      \b(?:llevar|ir con|venir con) (?:\w+ )?(?:ninos?|ninas?|hij[oa]s?|bebes?)\b|\b(?:ninos|bebes) (?:a|en) la boda\b|\bbring (?:\w+ )?(?:kids?|children|baby)\b
+    answer:
+      es: "👶 Sí, los niños son bienvenidos. Inclúyelos al confirmar asistencia."
+      en: "👶 Yes, children are welcome. Include them in your RSVP."
+  - id: wedding_bus
+    description: >-
+      the couple's wedding bus between the base town and the venue: who provides it, pickup
+      point, times, or whether to sign up
+    pattern: >-
+      \b(?:donde|a que hora|cuando|horarios?|recog\w+|apunt\w+)\b.*\b(?:autobus|bus)\b(?!.*\bdesde (?!{base}))|\b(?:autobus|bus) de la boda\b|\bwedding bus\b
+    answer:
+      es: |-
+        🚌 Habrá autobús desde {bus_pickup} a la masía y de vuelta. Los horarios se
+        publicarán en mayo de 2028.
+      en: |-
+        🚌 A bus will run from {bus_pickup} to the venue and back. Times will be published
+        in May 2028.
+  - id: pre_wedding
+    description: "the pre-wedding gathering: time, place or who is invited"
+    pattern: >-
+      \bpre ?-?boda\b|\bpre-?wedding\b|\bvermut\b|\bwelcome drinks\b
+    reply: preboda
+  - id: seating
+    description: "seating plan: who the guest sits with or at which table"
+    pattern: >-
+      \b(?:que|en que|cual es mi) mesa\b|\bmesas asignadas\b|\bdonde (?:me|nos) sentamos\b|\bseating\b|\bwhich table\b
+    answer:
+      es: "🪑 Las mesas se verán en un panel a la entrada el mismo día."
+      en: "🪑 A board at the entrance will show the tables on the day."
+  - id: songs
+    description: requesting or suggesting songs, or the music at the party
+    pattern: >-
+      \bcancion|\bplaylist\b|\bsongs?\b|\bpedir musica\b
+    answer:
+      es: "🎶 Propón tu canción en el formulario de confirmación y la tendremos en cuenta."
+      en: "🎶 Suggest your song on the RSVP form and we'll keep it in mind."
+  - id: pets
+    description: whether guests can bring pets or animals
+    pattern: >-
+      \b(?:llevar|ir con|venir con|traer|admiten|permiten) (?:\w+ ){0,2}(?:animal|animales|mascotas?|perr[oa]s?|gat[oa]s?)\b|\bbring (?:\w+ ){0,2}(?:pets?|dogs?|cats?|animals?)\b
+    answer:
+      es: "🐕 La masía no admite mascotas."
+      en: "🐕 The venue does not allow pets."
+  - id: rsvp_how
+    description: how or when to confirm attendance, or the deadline to do it
+    pattern: >-
+      \b(?:como|cuando|donde|hasta cuando)\b.*\b(?:confirm\w* (?:\w+ )?asistencia|confirmo|confirmamos)\b|\b(?:fecha|plazo) (?:limite )?(?:para|de) (?:la )?confirma|\b(?:how|when)\b.*\b(?:rsvp|confirm (?:my )?attendance)\b
+    reply: rsvp_closed
+    answer_after_rsvp_opens:
+      es: "✅ Ya puedes confirmar. Escribe /rsvp para ver cómo."
+      en: "✅ RSVPs are open. Send /rsvp to see how."
+  - id: gifts
+    description: wedding gifts, gift list or money as a present
+    pattern: >-
+      \bregal(?:o|os|ar|arles|amos)\b|\blista de boda|\bnumero de cuenta\b|\bgifts?\b|\bwedding present\b
+    answer:
+      es: "🎁 No hay lista de boda. Si queréis tener un detalle, un libro dedicado es perfecto."
+      en: "🎁 There is no gift list. If you'd like to give something, a signed book is perfect."
+  - id: undecided
+    description: plus-ones, what time the party ends, photo policy, or venue accessibility
+    pattern: >-
+      \bacompanante|\bplus[ -]one\b|\bhasta que hora\b|\ba que hora (?:acaba|termina)|\bwhat time does it end\b|\baccesib|\bsilla de ruedas\b|\bwheelchair\b|\baccessib
+    answer:
+      es: "⏳ Eso todavía no está decidido."
+      en: "⏳ That hasn't been decided yet."
+  - id: who_is_assistant
+    description: who {assistant} is, or who the guest is talking to
+    pattern: >-
+      \bquien (?:es {assistant}|eres)\b|\bwho (?:is {assistant}|are you)\b
+    answer:
+      es: "{assistant_emoji} Soy {assistant}, el asistente de la boda de {couple}."
+      en: "{assistant_emoji} I'm {assistant}, the assistant for {couple}'s wedding."
+  - id: bot_help
+    description: what the bot can do, how to use this chat, or what it has no information about
+    pattern: >-
+      \b(?:con|en) que (?:me )?puedes ayudar|\bpara que sirve (?:este )?(?:chat|bot)|\bque (?:puedes|sabes) hacer\b|\bwhat can you (?:help|do)\b
+    answer:
+      es: |-
+        {assistant_emoji} Puedo ayudarte con:
+        • La boda: fecha, lugar, autobús y vestimenta
+        • Cómo llegar desde tu ciudad
+        • Alojamiento
+        • Qué ver y comer cerca
+
+        Si no sé algo, te lo diré.
+      en: |-
+        {assistant_emoji} I can help with:
+        • The wedding: date, venue, bus and dress
+        • Getting here from your city
+        • Accommodation
+        • What to see and eat nearby
+
+        If I don't know something, I'll tell you.
+  - id: couple
+    description: who is getting married or the couple's names
+    pattern: >-
+      \bquien(?:es)? (?:se casan?|son los novios)\b|\bcomo se llaman los novios\b|\bnombres? de los novios\b|\bwho(?: is|'s| are)? (?:getting married|the couple)\b
+    answer:
+      es: "💍 Se casan {couple}, el {wedding_date}."
+      en: "💍 {couple} are getting married on {wedding_date}."
+  - id: same_place
+    description: whether the ceremony and the party are held at the same place
+    pattern: >-
+      \bceremonia\b.*\b(?:celebracion|fiesta|banquete)\b.*\bmismo (?:sitio|lugar)\b|\bceremony\b.*\b(?:party|reception)\b.*\bsame place\b
+    answer:
+      es: "📍 Sí, todo es en {venue_name}, en {venue_town}."
+      en: "📍 Yes, everything is at {venue_name}, in {venue_town}."
+  - id: base_to_venue
+    description: how to get from the base town to the wedding venue
+    pattern: >-
+      \bde(?:sde)? {base} (?:a la boda|al recinto|a la finca|a (?:la )?{venue})\b|\bfrom {base} to (?:the (?:wedding|venue)|{venue})\b
+    answer:
+      es: |-
+        🚌 Desde {base_town} puedes ir en el autobús de la boda, que sale de {bus_pickup}.
+        🚗 También en coche: hay aparcamiento.
+      en: |-
+        🚌 From {base_town} you can take the wedding bus, which leaves from {bus_pickup}.
+        🚗 You can also drive: there is parking.
+  - id: how_to_arrive
+    description: how to get to the wedding, without saying where the guest travels from
+    pattern: >-
+      ^como (?:se llega|llegamos)(?: a la boda| alli)?[ ?!.]*$
+    answer:
+      es: |-
+        📍 La boda es en {venue_name}, en {venue_town}, con autobús desde {base_town}.
+
+        ¿Desde qué ciudad viajas? Dímelo y te enseño cómo llegar.
+      en: |-
+        📍 The wedding is at {venue_name} in {venue_town}, with a bus from {base_town}.
+
+        Which city are you travelling from? Tell me and I'll show you the way.
+  - id: wedding_overview
+    description: when the wedding is, or general information about the wedding
+    pattern: >-
+      \bcuando es la boda\b|\bque (?:dia|fecha) es la boda\b|\b(?:informacion|info|detalles) (?:de|sobre) la boda\b|\bque sabes de la boda\b|\bwhen is the wedding\b
+    reply: boda
+  - id: compliment
+    description: a compliment, kind words or excitement about the wedding or the bot, with no question
+    pattern: >-
+      \bme encanta (?:el nombre|el bot)\b|\blove (?:the|your) name\b
+    answer:
+      es: "🥰 ¡Gracias! Aquí estoy para lo que necesites de la boda."
+      en: "🥰 Thank you! I'm here for anything you need about the wedding."
+  - id: thanks
+    description: the guest only says thank you
+    pattern: >-
+      ^(?:(?:muchas|mil) )?gracias\b[^?]{0,20}$|^(?:thanks|thank you)\b[^?]{0,20}$
+    answer:
+      es: "😊 ¡De nada!"
+      en: "😊 You're welcome!"

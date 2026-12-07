@@ -1,0 +1,41 @@
+# FICTIONAL EXAMPLE. These businesses do not exist. The phone numbers start with 0, which no
+# Spanish number does, so they cannot reach anyone; the links point to example.com.
+base_town_intro:
+  es: |-
+    Es donde será el vermut de bienvenida y de donde sale el autobús de la boda.
+  en: |-
+    It is where the welcome drinks are held and where the wedding bus leaves from.
+
+elsewhere_note:
+  es: |-
+    ⚠️ Estas opciones están fuera de Figueres. El autobús de la boda solo para además en
+    Vilafant, así que desde otros sitios necesitarás coche. Recomendamos Figueres.
+  en: |-
+    ⚠️ These are outside Figueres. The only other wedding bus stop is Vilafant, so from
+    anywhere else you will need a car. We recommend Figueres.
+
+options:
+  - name: Hotel La Brújula
+    town: Figueres
+    phone: "+34 000 000 001"
+    website_url: https://example.com/hotel-la-brujula
+    distance_note: En el centro de Figueres, cerca de la parada del autobús.
+    priority: 1
+    notes: Opción principal recomendada por los novios.
+  - name: Pensión Reloj de Arena
+    town: Figueres
+    phone: "+34 000 000 002"
+    distance_note: Junto a la Rambla.
+    priority: 2
+  - name: Posada La Veleta
+    town: Peralada
+    website_url: https://example.com/posada-la-veleta
+    distance_note: En Peralada, a poca distancia en coche.
+    priority: 3
+    notes: Sin autobús de la boda; se reserva solo por la web.
+  - name: Hostal Mirlo Blanco
+    town: Roses
+    phone: "+34 000 000 003"
+    distance_note: En la costa, en Roses.
+    priority: 4
+    notes: Sin autobús de la boda.

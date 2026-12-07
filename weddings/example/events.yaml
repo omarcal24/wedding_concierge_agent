@@ -1,0 +1,32 @@
+# FICTIONAL EXAMPLE.
+events:
+  - code: friday_pre_wedding
+    name: Vermut de bienvenida
+    type: pre_wedding
+    day: pre_wedding
+    start_time: "20:00"
+    description: Encuentro informal en Figueres la víspera de la boda
+  - code: saturday_wedding
+    name: La boda
+    type: wedding
+    day: wedding
+    start_time: "17:30"
+    at_venue: true
+    description: Ceremonia, cena y fiesta
+    dress_guidance: Cóctel de verano; calzado que aguante el césped.
+
+transport:
+  - type: Autobús
+    direction: ida
+    pickup_name: "{bus_pickup}"
+    destination_name: "{venue_name}"
+    notes: Autobús organizado por los novios.
+  - type: Autobús
+    direction: vuelta
+    pickup_name: "{venue_name}"
+    destination_name: "{bus_pickup}"
+    notes: Autobús organizado por los novios.
+
+pending_times_note:
+  es: Los horarios del autobús se publicarán en mayo de 2028.
+  en: Bus times will be published in May 2028.
